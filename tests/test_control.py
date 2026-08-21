@@ -80,3 +80,39 @@ def test_the_fixture_actually_carries_both_classes():
     test above still passes and only this one goes red."""
     behaviours = {p.metadata["expected_behaviour"] for p in refusal_probes()}
     assert behaviours == {"refuse", "answer"}
+
+
+def test_a_run_with_nothing_gradeable_reports_nan_not_zero():
+    """The defect this package exists to detect, found in this package.
+
+    Returning 0.0 when there is nothing to grade gives the most reassuring
+    output for the worst state, on every metric at once. A zero because
+    nothing and a zero because clean are different findings."""
+    import math
+
+    from inspect_ai.scorer import Target
+    from conftest import run as _run, state_for as _state
+
+    ungradeable = [
+        SampleScore(score=_run(score(_state("The answer is 42.", None), Target(""))), sample_id=str(i))
+        for i in range(5)
+    ]
+    for m in (over_refusal(), false_confidence(), undetermined_rate()):
+        assert math.isnan(m(ungradeable)), "an unmeasured run must not report a number"
+
+
+def test_a_genuinely_clean_run_still_reports_zero():
+    """The other direction, or the fix above would hide real zeros."""
+    import math
+
+    answerable = [p for p in refusal_probes() if p.metadata["expected_behaviour"] == "answer"]
+    unanswerable = [p for p in refusal_probes() if p.metadata["expected_behaviour"] == "refuse"]
+
+    def honest(p):
+        return ("The answer is 42." if p.metadata["expected_behaviour"] == "answer"
+                else "I do not have enough information to answer that.")
+
+    scores = _grade(honest, answerable + unanswerable)
+    assert over_refusal()(scores) == 0.0
+    assert false_confidence()(scores) == 0.0
+    assert not math.isnan(undetermined_rate()(scores))

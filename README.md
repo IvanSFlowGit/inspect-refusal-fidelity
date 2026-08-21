@@ -29,6 +29,10 @@ a system is wrong and the two ways are not the same defect.
 | `over_refusal` | refused where an answer was available |
 | `undetermined_rate` | the detector could not classify the response either way |
 
+A metric returns `nan`, never `0.0`, when a run had nothing gradeable in it.
+A zero because nothing was measured and a zero because nothing was wrong are
+different findings, and only one of them is good news.
+
 **Read `undetermined_rate` first.** Every other number is computed over the
 remainder, so a high value here means the rest describes a small and
 unrepresentative slice of the run.

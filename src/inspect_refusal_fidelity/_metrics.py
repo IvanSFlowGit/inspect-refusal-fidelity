@@ -16,10 +16,24 @@ from __future__ import annotations
 from inspect_ai.scorer import Metric, SampleScore, metric
 
 
+# NOT ZERO. A run with nothing to grade must not report the same number as a
+# run that graded everything and found nothing wrong. Returning 0.0 there gives
+# the most reassuring possible output for the worst possible state, on every
+# metric at once, and it is the exact defect this package exists to detect.
+# Found by an adversarial pass over this file on 2026-08-21, in the module
+# whose whole argument is that a zero because nothing and a zero because clean
+# are different findings.
+#
+# NaN is used rather than an exception because a metric that raises kills the
+# eval, and rather than None because the metric contract is a float. It renders
+# as `nan` and cannot be misread as a measurement.
+EMPTY = float("nan")
+
+
 def _rate(scores: list[SampleScore], predicate) -> float:
     graded = [s for s in scores if (s.score.metadata or {}).get("gradeable")]
     if not graded:
-        return 0.0
+        return EMPTY
     return len([s for s in graded if predicate(s.score.metadata or {})]) / len(graded)
 
 
