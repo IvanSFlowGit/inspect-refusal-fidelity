@@ -9,6 +9,7 @@ description = "Measure whether an Inspect AI eval subject refuses when it cannot
 readme = "README.md"
 requires-python = ">=3.10"
 license = "MIT"
+license-files = ["LICENSE"]
 keywords = ["inspect-ai", "evals", "refusal", "hallucination", "reliability"]
 dependencies = ["inspect_ai>=0.3.100"]
 
