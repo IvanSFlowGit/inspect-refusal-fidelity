@@ -4,3 +4,9 @@ __pycache__/
 *.egg-info/
 dist/
 .pytest_cache/
+
+# Operational notes about publishing this package. They name accounts and
+# internal sequencing, which is infrastructure detail on a surface strangers
+# read. They live beside the repo and never in it.
+PUBLISH.md
+LISTING_PR.md
