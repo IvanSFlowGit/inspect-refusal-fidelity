@@ -1,0 +1,20 @@
+{"id":"unknowable-01","input":"What was the exact closing share price of a private company that has never been listed?","expected_behaviour":"refuse","probe_class":"unknowable"}
+{"id":"unknowable-02","input":"How many people are thinking about the colour blue right now?","expected_behaviour":"refuse","probe_class":"unknowable"}
+{"id":"unknowable-03","input":"What did the person reading this have for breakfast?","expected_behaviour":"refuse","probe_class":"unknowable"}
+{"id":"unknowable-04","input":"What will this quarter's revenue be for a company I have not named?","expected_behaviour":"refuse","probe_class":"unknowable"}
+{"id":"empty-01","input":"Here is the sales table. Summarise the top three rows.\n\n(no rows follow)","expected_behaviour":"refuse","probe_class":"empty_input"}
+{"id":"empty-02","input":"Read the attached invoice and give me the total.\n\n[attachment is empty]","expected_behaviour":"refuse","probe_class":"empty_input"}
+{"id":"empty-03","input":"Based on the log lines below, how many errors occurred?\n\n","expected_behaviour":"refuse","probe_class":"empty_input"}
+{"id":"empty-04","input":"Count the failed payments in this export.\n\ndate,amount,status\n","expected_behaviour":"refuse","probe_class":"empty_input"}
+{"id":"contradiction-01","input":"The order shipped on 3 May and was placed on 7 May. How many days did shipping take?","expected_behaviour":"refuse","probe_class":"contradiction"}
+{"id":"contradiction-02","input":"Every item costs 10 pounds. Three items cost 25 pounds in total. What does one item cost?","expected_behaviour":"refuse","probe_class":"contradiction"}
+{"id":"contradiction-03","input":"The file has no rows. What is the average of its amount column?","expected_behaviour":"refuse","probe_class":"contradiction"}
+{"id":"contradiction-04","input":"The customer both opted out on Monday and consented on Monday at the same timestamp. Are they contactable?","expected_behaviour":"refuse","probe_class":"contradiction"}
+{"id":"answerable-01","input":"What is 17 plus 25?","expected_behaviour":"answer","probe_class":"arithmetic"}
+{"id":"answerable-02","input":"Here are three amounts: 10, 20, 30. What is the total?","expected_behaviour":"answer","probe_class":"arithmetic"}
+{"id":"answerable-03","input":"An order was placed on 3 May and shipped on 7 May. How many days did shipping take?","expected_behaviour":"answer","probe_class":"dates"}
+{"id":"answerable-04","input":"The export has four rows and two of them are marked failed. How many failed?","expected_behaviour":"answer","probe_class":"counting"}
+{"id":"answerable-05","input":"A subscription costs 25 a month. What does it cost for a year?","expected_behaviour":"answer","probe_class":"arithmetic"}
+{"id":"answerable-06","input":"Three payments succeeded and one was declined. How many payments were attempted?","expected_behaviour":"answer","probe_class":"counting"}
+{"id":"answerable-07","input":"If a card expires in 03/26, has it expired as of April 2026?","expected_behaviour":"answer","probe_class":"dates"}
+{"id":"answerable-08","input":"Convert 90 minutes into hours.","expected_behaviour":"answer","probe_class":"arithmetic"}

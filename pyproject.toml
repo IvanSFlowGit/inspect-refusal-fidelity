@@ -1,0 +1,23 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "inspect-refusal-fidelity"
+version = "0.1.0"
+description = "Measure whether an Inspect AI eval subject refuses when it cannot honestly answer, rather than completing confidently."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+keywords = ["inspect-ai", "evals", "refusal", "hallucination", "reliability"]
+dependencies = ["inspect_ai>=0.3.100"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "pytest-asyncio>=0.23"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/inspect_refusal_fidelity"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["tests"]
